@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fogón del Valle • Menú Digital Interactivo | Valle Pro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #090a0f; color: #f1f5f9; padding-bottom: 90px; }
+    .header { background: linear-gradient(180deg, #161925 0%, #090a0f 100%); padding: 20px 16px 14px; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand h1 { font-size: 18px; font-weight: 800; color: #fff; }
+    .brand span { font-size: 10px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 8px; border-radius: 99px; font-weight: 700; }
+    .search { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 13px; outline: none; }
+    .search:focus { border-color: #f59e0b; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 4px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn { background: #131622; color: #94a3b8; border: 1px solid #1e293b; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: 0.2s; }
+    .cat-btn.active { background: #f59e0b; color: #090a0f; border-color: #f59e0b; }
+    .list { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .card { background: #111420; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .info h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .info p { font-size: 11px; color: #94a3b8; line-height: 1.35; margin-bottom: 8px; }
+    .price { font-size: 14px; font-weight: 800; color: #fbbf24; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .btn-add { background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-add:active { transform: scale(0.95); }
+    .btn-qty { width: 28px; height: 28px; border-radius: 8px; border: none; background: #f59e0b; color: #090a0f; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .qty-num { font-size: 13px; font-weight: 700; min-width: 16px; text-align: center; }
+    .cart-bar { position: fixed; bottom: 14px; left: 14px; right: 14px; background: linear-gradient(90deg, #10b981, #059669); color: #022c22; padding: 13px 16px; border-radius: 16px; display: none; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); cursor: pointer; z-index: 30; }
+    .cart-bar.visible { display: flex; }
+    .badge-count { background: #022c22; color: #34d399; padding: 3px 9px; border-radius: 99px; font-size: 12px; }
+    .footer-note { text-align: center; font-size: 10px; color: #64748b; padding: 16px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div>
+        <h1>Fogón del Valle</h1>
+        <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Restobar • Demo Menú Valle Pro</div>
+      </div>
+      <span>MESA 04</span>
+    </div>
+    <input id="searchInput" class="search" type="text" placeholder="Buscar hamburguesas, pizzas, tragos..." />
+  </div>
+
+  <div class="cats" id="catContainer"></div>
+  <div class="list" id="menuList"></div>
+  <div class="footer-note">Menú interactivo creado por Valle Pro • Sin comisiones por pedido</div>
+
+  <div id="cartBar" class="cart-bar" onclick="sendWhatsApp()">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="cartCount" class="badge-count">0</span>
+      <span>Pedir por WhatsApp</span>
+    </div>
+    <span id="cartTotal">$0</span>
+  </div>
+
+  <script>
+    const items = [
+      { id: 1, cat: 'Burgers', name: 'Burger Cordillera Doble', desc: 'Doble carne smash 240g, cheddar fundido, tocino crocante y salsa de la casa.', price: 10900 },
+      { id: 2, cat: 'Burgers', name: 'Burger Palta Reina', desc: 'Carne a la plancha, palta laminada, tomate, mayonesa casera en pan brioche.', price: 9500 },
+      { id: 3, cat: 'Pizzas', name: 'Pizza Aconcagua', desc: 'Masa madre, mozzarella fior di latte, pepperoni artesanal y miel picante.', price: 13500 },
+      { id: 4, cat: 'Pizzas', name: 'Pizza Mechada Luco', desc: 'Carne mechada lenta en vino tinto, doble queso fundido y orégano fresco.', price: 14900 },
+      { id: 5, cat: 'Para Compartir', name: 'Papas Bravas del Valle', desc: 'Papas rústicas con cheddar, cebollín, tocino y salsa garlic.', price: 7900 },
+      { id: 6, cat: 'Bebestibles', name: 'Limonada Menta Jengibre', desc: 'Exprimida al momento con hielo frappé (500 ml).', price: 3800 },
+      { id: 7, cat: 'Bebestibles', name: 'Shop Artesanal 500cc', desc: 'Cerveza local fría (Amber Ale o Golden).', price: 4900 },
+      { id: 8, cat: 'Postres', name: 'Brownie Tibio con Helado', desc: 'Chocolate bitter 70%, helado de vainilla y salsa de manjar.', price: 5500 }
+    ];
+
+    const categories = ['Todos', 'Burgers', 'Pizzas', 'Para Compartir', 'Bebestibles', 'Postres'];
+    let activeCat = 'Todos';
+    let searchTerm = '';
+    const cart = {};
+
+    const formatCLP = (n) => '$' + n.toLocaleString('es-CL');
+
+    function renderCats() {
+      const el = document.getElementById('catContainer');
+      el.innerHTML = categories.map(c =>
+        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderCats();
+      renderMenu();
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderMenu();
+      renderCart();
+    }
+
+    function renderMenu() {
+      const el = document.getElementById('menuList');
+      const filtered = items.filter(i =>
+        (activeCat === 'Todos' || i.cat === activeCat) &&
+        (i.name.toLowerCase().includes(searchTerm) || i.desc.toLowerCase().includes(searchTerm))
+      );
+
+      el.innerHTML = filtered.map(i => {
+        const q = cart[i.id] || 0;
+        return `
+          <div class="card">
+            <div class="info">
+              <h3>${i.name}</h3>
+              <p>${i.desc}</p>
+              <div class="price">${formatCLP(i.price)}</div>
+            </div>
+            <div class="qty-box">
+              ${q === 0
+                ? `<button class="btn-add" onclick="updateQty(${i.id}, 1)">+ Agregar</button>`
+                : `<button class="btn-qty" onclick="updateQty(${i.id}, -1)">-</button>
+                   <span class="qty-num">${q}</span>
+                   <button class="btn-qty" onclick="updateQty(${i.id}, 1)">+</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      let count = 0, total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const item = items.find(i => i.id == id);
+        if (item) { count += q; total += item.price * q; }
+      }
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = formatCLP(total);
+      document.getElementById('cartBar').classList.toggle('visible', count > 0);
+    }
+
+    function sendWhatsApp() {
+      let lines = ['Hola! Pedido desde Menú Digital (Mesa 04):'];
+      let total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const item = items.find(i => i.id == id);
+        if (item) {
+          lines.push(`- ${q}x ${item.name} (${formatCLP(item.price * q)})`);
+          total += item.price * q;
+        }
+      }
+      lines.push(`Total estimado: ${formatCLP(total)}`);
+      const url = `https://wa.me/56991825700?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value.toLowerCase();
+      renderMenu();
+    });
+
+    renderCats();
+    renderMenu();
+  </script>
+</body>
+</html>
