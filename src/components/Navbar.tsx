@@ -68,7 +68,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Live Mirror Hub', href: '#live-mirror' },
     { label: 'Laboratorio Blindaje', href: '#filtro-resenas' },
     { label: 'Hardware 14x10', href: '#hardware' },
-    { label: 'Centro de Control', href: '#centro-control' },
     { label: 'Planes', href: '#planes' },
     { label: 'Contacto', href: '#contacto' },
   ];
@@ -123,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action CTAs: Activar mi Local + WhatsApp */}
           <div className="hidden sm:flex items-center gap-2.5">
-            {/* Activar mi Local ⚡ / Completar Ficha Técnica CTA */}
+            {/* Activar mi Local / Completar Ficha Técnica CTA */}
             <button
               onClick={() => {
                 if (onOpenOnboarding) {
@@ -136,10 +135,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="Completar Ficha Técnica de Onboarding"
             >
               <Zap className="w-3.5 h-3.5 text-emerald-400 group-hover:rotate-12 transition-transform" />
-              <span>Activar mi Local ⚡</span>
+              <span>Activar mi Local</span>
             </button>
 
-            {/* Cotizar en Línea ⚡ CTA Button */}
+            {/* Cotizar en Línea CTA Button */}
             <button
               onClick={() => {
                 if (onOpenCotizador) {
@@ -152,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="Calcular cotización interactiva en CLP"
             >
               <Calculator className="w-4 h-4 fill-slate-950" />
-              <span>Cotizar en Línea ⚡</span>
+              <span>Cotizar en Línea</span>
             </button>
           </div>
 
@@ -213,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500/25 via-emerald-400/20 to-amber-500/25 text-emerald-300 border border-emerald-500/50 shadow-md"
             >
               <Zap className="w-4 h-4 text-emerald-400" />
-              <span>Activar mi Local ⚡ (Ficha Técnica)</span>
+              <span>Activar mi Local (Ficha Técnica)</span>
             </button>
 
             <button
@@ -228,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 shadow-md"
             >
               <Calculator className="w-4 h-4 fill-slate-950" />
-              <span>Cotizar en Línea ⚡ (Calcular Presupuesto)</span>
+              <span>Cotizar en Línea (Calcular Presupuesto)</span>
             </button>
           </div>
         </div>

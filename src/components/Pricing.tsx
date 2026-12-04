@@ -6,13 +6,12 @@ import {
   MapPin,
   Smartphone,
   Zap,
-  Server,
-  Layers,
-  Star,
   Globe,
   ArrowRight,
-  ShieldCheck,
   Calculator,
+  Scissors,
+  Rocket,
+  FileCode,
 } from 'lucide-react';
 
 interface PricingProps {
@@ -23,77 +22,35 @@ interface PricingProps {
 export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotizador }) => {
   const whatsappNumber = '56991825700';
 
-  const nfcPacks = [
+  const nfcStandTiers = [
     {
-      units: 'Individual',
-      name: 'Stand NFC 14x10 cm',
+      range: '1 a 5 Unidades',
       price: '$15.000',
-      priceDetail: 'CLP c/u',
-      saving: 'Configuración a elección',
-      subtitle: 'Ideal para añadir puntos estratégicos a barra, recepción o mesas adicionales.',
-      features: [
-        'Soporte acrílico estándar 14 cm × 10 cm',
-        'Impresión en papel fotográfico HD a color',
-        'Chip NFC NXP NTAG213 pasivo integrado',
-        'Código QR de respaldo de alta definición',
-        'Destino: Menú Digital, Google Maps o Instagram',
-      ],
-      whatsappMsg: 'Hola Valle Pro, me interesa encargar Stand(s) NFC Individual(es) ($15.000 CLP c/u) para mi local.',
+      priceUnit: 'CLP c/u',
+      badge: 'Pequeño Local',
+      saving: 'Sin costo mensual',
+      subtitle: 'Ideal para agregar puntos estratégicos en barra, recepción o mesas adicionales.',
+      whatsappMsg: 'Hola Valle Pro, me interesa encargar Stands Acrílicos T Invertida (tramo 1-5 un. a $15.000 CLP c/u) para mi local.',
       popular: false,
     },
     {
-      units: 'Pack 5 Unidades',
-      name: 'Pack 5 Stands NFC',
-      price: '$65.000',
-      priceDetail: 'CLP total',
-      regularPrice: '$75.000 CLP',
-      saving: 'Ahorro de $10.000 CLP',
-      subtitle: 'Para cafeterías de especialidad, fuentes de soda y locales boutique.',
-      features: [
-        '5 Soportes acrílicos estándar 14 cm × 10 cm',
-        'Impresión fotográfica HD protegida dentro del acrílico',
-        'Chip NFC NTAG213 pasivo en cada soporte',
-        'Código QR dinámico de alta velocidad',
-        'Instalación presencial y calibración en terreno',
-      ],
-      whatsappMsg: 'Hola Valle Pro, quiero encargar el Pack 5 Stands NFC ($65.000 CLP) para mi local.',
-      popular: false,
-    },
-    {
-      units: 'Pack 10 Unidades',
-      name: 'Pack 10 Stands NFC',
-      price: '$120.000',
-      priceDetail: 'CLP total',
-      regularPrice: '$150.000 CLP',
-      saving: 'Ahorro de $30.000 CLP',
-      subtitle: 'El formato estándar más pedido por restaurantes, restobares y salones.',
-      features: [
-        '10 Soportes acrílicos estándar 14 cm × 10 cm',
-        'Impresión fotográfica HD a todo color protegida',
-        'Chip NFC NTAG213 en cada soporte',
-        'Código QR vectorial de respaldo por mesa',
-        'Instalación presencial y capacitación a garzones',
-      ],
-      whatsappMsg: 'Hola Valle Pro, me interesa el Pack 10 Stands NFC ($120.000 CLP) para mi restaurante.',
+      range: '6 a 10 Unidades',
+      price: '$12.000',
+      priceUnit: 'CLP c/u',
+      badge: 'Más Solicitado',
+      saving: 'Ahorro $3.000 CLP c/u',
+      subtitle: 'Ideal para cafeterías, restaurantes y restobares de tamaño mediano.',
+      whatsappMsg: 'Hola Valle Pro, quiero encargar Stands Acrílicos T Invertida (tramo 6-10 un. a $12.000 CLP c/u) para mi local.',
       popular: true,
-      badge: 'Más Pedido',
     },
     {
-      units: 'Pack 15 Unidades',
-      name: 'Pack 15 Stands NFC',
-      price: '$165.000',
-      priceDetail: 'CLP total',
-      regularPrice: '$225.000 CLP',
-      saving: 'Ahorro de $60.000 CLP',
-      subtitle: 'Para salones amplios, terrazas completas, cervecerías y alta rotación.',
-      features: [
-        '15 Soportes acrílicos estándar 14 cm × 10 cm',
-        'Impresión fotográfica HD protegida dentro del acrílico',
-        'Chip NFC NTAG213 en cada soporte',
-        'Código QR dinámico multizona (Salón / Terraza / Barra)',
-        'Garantía de reposición express en Aconcagua',
-      ],
-      whatsappMsg: 'Hola Valle Pro, quiero encargar el Pack 15 Stands NFC ($165.000 CLP) para mi salón.',
+      range: '+10 Unidades',
+      price: '$10.000',
+      priceUnit: 'CLP c/u',
+      badge: 'Mayor Volumen',
+      saving: 'Ahorro $5.000 CLP c/u',
+      subtitle: 'Para salones amplios, terrazas completas y locales de alta rotación.',
+      whatsappMsg: 'Hola Valle Pro, me interesa encargar Stands Acrílicos T Invertida (+10 un. a $10.000 CLP c/u) para mi negocio.',
       popular: false,
     },
   ];
@@ -135,7 +92,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
               title="Calcular cotización personalizada"
             >
               <Calculator className="w-4 h-4 fill-slate-950" />
-              <span>Abrir Cotizador Interactivo en Pantalla ⚡</span>
+              <span>Abrir Cotizador Interactivo en Pantalla</span>
             </button>
           </div>
         </div>
@@ -226,7 +183,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
                 className="w-full py-4 px-6 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 via-amber-400 to-amber-500 hover:from-emerald-400 hover:to-amber-300 text-slate-950 shadow-xl shadow-amber-500/25 transition active:scale-95 flex items-center justify-center gap-2.5 group"
               >
                 <Zap className="w-4 h-4 fill-slate-950 group-hover:rotate-12 transition-transform" />
-                <span>Activar mi Local ⚡ (Completar Ficha Técnica)</span>
+                <span>Activar mi Local (Completar Ficha Técnica)</span>
                 <ArrowRight className="w-4 h-4 text-slate-950" />
               </button>
 
@@ -244,51 +201,47 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
             </div>
           </div>
 
-          {/* Plan 2: Optimización de Ficha Google Maps (Spans 5 cols on lg) */}
-          <div
-           
-            className="lg:col-span-5 glass-obsidian rounded-3xl p-8 sm:p-10 border border-slate-700/80 shadow-2xl flex flex-col justify-between relative group"
-          >
+          {/* Plan 2: App Gestión Barberías (barberapp.vallepro.cl) */}
+          <div className="lg:col-span-5 glass-obsidian rounded-3xl p-8 sm:p-10 border border-slate-700/80 shadow-2xl flex flex-col justify-between relative group">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold uppercase mb-4">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                POSICIONAMIENTO LOCAL • SEO ACONCAGUA
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40 text-xs font-mono font-bold uppercase mb-4">
+                <Scissors className="w-3.5 h-3.5 text-purple-400" />
+                SOFTWARE BARBERÍAS • barberapp.vallepro.cl
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-display mb-2">
-                Optimización de Ficha Google Maps
+                App Gestión Barberías
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                Auditoría completa y calibración profesional de tu perfil de negocio en Google para dominar las búsquedas en Los Andes, San Felipe y el valle.
+                Sistema integral de agendamiento en línea para barberías y salones de belleza con subdominio exclusivo.
               </p>
 
               {/* Price card */}
-              <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 mb-6">
-                <span className="text-[10px] font-mono text-slate-400 uppercase block">Valor del Servicio</span>
-                <div className="text-3xl font-extrabold text-cyan-400 font-display mt-0.5">
-                  $40.000 <span className="text-xs font-normal text-slate-400 font-sans">CLP</span>
+              <div className="p-4 rounded-2xl bg-slate-950/80 border border-purple-500/30 mb-6">
+                <span className="text-[10px] font-mono text-purple-400 uppercase block font-bold">Tarifa Plana Mensual</span>
+                <div className="text-3xl font-extrabold text-white font-display mt-0.5">
+                  $50.000 <span className="text-xs font-normal text-slate-400 font-sans">CLP / mes</span>
                 </div>
-                <span className="text-[11px] text-slate-400 block mt-1 font-mono">
-                  Pago único • Entrega y verificación en 48 horas
+                <span className="text-[11px] text-emerald-400 block mt-1 font-mono font-bold">
+                  ✓ Sin cobro extra por barbero ni comisiones por cita
                 </span>
               </div>
 
-              {/* Detailed Explanation Checklist */}
+              {/* Checklist */}
               <div className="space-y-3 mb-8">
                 <span className="text-xs font-mono uppercase text-slate-400 font-bold tracking-wider block">
-                  Explicación detallada del servicio:
+                  Características principales:
                 </span>
                 {[
-                  'Auditoría y optimización integral de tu perfil Google Business Profile',
-                  'Configuración de palabras clave locales (SEO local para Los Andes y San Felipe)',
-                  'Carga y optimización de fotos profesionales en alta definición del local',
-                  'Geolocalización exacta de coordenadas en Google Maps y accesos viales',
-                  'Actualización de horarios comerciales, feriados y canales de contacto',
-                  'Categorías estratégicas primarias y secundarias de tu rubro',
-                  'Activación del enlace directo corto para recolectar reseñas de 5 estrellas',
+                  'Subdominio dedicado en barberapp.vallepro.cl',
+                  'Agendamiento de horas 24/7 en tiempo real',
+                  'Selección de barbero, servicio y horario disponible',
+                  'Confirmación instantánea de cita vía WhatsApp',
+                  'Ilimitados barberos, sillones y servicios sin recargo',
+                  'Optimizado para lectura rápida en QR y NFC de estaciones',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-200">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -298,84 +251,84 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
             <div className="pt-6 border-t border-slate-800/80">
               <a
                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                  'Hola Valle Pro, quiero contratar el servicio de Optimización de Ficha Google Maps ($40.000 CLP) para mi negocio.'
+                  'Hola Valle Pro, quiero contratar la App de Gestión para Barberías ($50.000/mes tarifa plana) para mi local.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 rounded-2xl font-bold text-sm bg-slate-900 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-500/40 shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
+                className="w-full py-4 px-6 rounded-2xl font-bold text-sm bg-purple-950/60 hover:bg-purple-900/80 text-purple-200 hover:text-white border border-purple-500/40 shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 text-cyan-400" />
-                <span>Solicitar Optimización Google Maps ($40.000)</span>
+                <MessageCircle className="w-4 h-4 text-purple-400" />
+                <span>Solicitar App Barberías ($50.000/mes)</span>
               </a>
             </div>
           </div>
 
         </div>
 
-        {/* 2. HARDWARE DE MESA: STANDS NFC (Individual & Salon Packs) */}
+        {/* 2. HARDWARE FÍSICO DE MESA: STANDS T INVERTIDA */}
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono uppercase text-amber-400 font-bold tracking-wider">
               HARDWARE FÍSICO DE MESA
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-display mt-1">
-              Soportes NFC de Mesa (14 cm × 10 cm)
+              Stands Acrílicos T Invertida (NFC + QR)
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              Acrílico cristal con gráfica fotográfica HD a todo color protegida al interior, chip NFC NXP NTAG213 y código QR de respaldo:
+              14x10 cm, papel fotográfico glossy, sin mensualidad:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {nfcPacks.map((pack, pIdx) => {
-              const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(pack.whatsappMsg)}`;
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {nfcStandTiers.map((tier, idx) => {
+              const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(tier.whatsappMsg)}`;
               return (
                 <div
-                  key={pIdx}
-                 
+                  key={idx}
                   className={`rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative ${
-                    pack.popular
-                      ? 'glass-obsidian border-2 border-amber-500/70 shadow-[0_0_40px_rgba(245,158,11,0.2)] lg:-translate-y-2'
+                    tier.popular
+                      ? 'glass-obsidian border-2 border-amber-500/70 shadow-[0_0_40px_rgba(245,158,11,0.2)] md:-translate-y-2'
                       : 'glass-card border-slate-800 hover:border-slate-700 shadow-xl'
                   }`}
                 >
-                  {pack.popular && (
+                  {tier.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-md font-mono">
-                      {pack.badge}
+                      {tier.badge}
                     </div>
                   )}
 
                   <div>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase block font-semibold">
-                      {pack.units}
+                    <span className="text-[10px] font-mono text-amber-400 uppercase block font-bold">
+                      {tier.range}
                     </span>
-                    <h4 className="text-lg font-bold text-white font-display mt-0.5">
-                      {pack.name}
+                    <h4 className="text-xl font-extrabold text-white font-display mt-0.5">
+                      Stands T Invertida
                     </h4>
 
                     {/* Price */}
-                    <div className="my-4 p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80">
-                      {pack.regularPrice && (
-                        <span className="text-[10px] font-mono text-slate-500 line-through block">
-                          {pack.regularPrice}
-                        </span>
-                      )}
-                      <div className="text-2xl font-extrabold text-white font-display">
-                        {pack.price}{' '}
-                        <span className="text-xs font-normal text-slate-400 font-sans">{pack.priceDetail}</span>
+                    <div className="my-4 p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-3xl font-extrabold text-white font-display">
+                        {tier.price}{' '}
+                        <span className="text-xs font-normal text-slate-400 font-sans">{tier.priceUnit}</span>
                       </div>
-                      <span className="text-[11px] font-mono text-emerald-400 font-bold block mt-0.5">
-                        ✓ {pack.saving}
+                      <span className="text-[11px] font-mono text-emerald-400 font-bold block mt-1">
+                        ✓ {tier.saving}
                       </span>
                     </div>
 
                     <p className="text-xs text-slate-400 leading-relaxed mb-4 min-h-[36px]">
-                      {pack.subtitle}
+                      {tier.subtitle}
                     </p>
 
                     <div className="space-y-2 mb-6">
-                      {pack.features.map((f, fIdx) => (
-                        <div key={fIdx} className="flex items-start gap-2 text-[11px] text-slate-300">
+                      {[
+                        'Soporte acrílico T Invertida (14x10 cm)',
+                        'Papel fotográfico glossy de alta definición',
+                        'Chip NFC NXP NTAG213 pasivo integrado',
+                        'Código QR de respaldo incluido',
+                        'Sin mensualidad ni cobros posteriores',
+                      ].map((f, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-2 text-xs text-slate-300">
                           <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
@@ -388,14 +341,14 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md ${
-                        pack.popular
+                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-md ${
+                        tier.popular
                           ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
                           : 'bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700'
                       }`}
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
-                      <span>Pedir {pack.units}</span>
+                      <span>Pedir {tier.range}</span>
                     </a>
                   </div>
                 </div>

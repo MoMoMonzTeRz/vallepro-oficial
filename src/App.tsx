@@ -5,7 +5,6 @@ import { Solutions } from './components/Solutions';
 import { LiveMirrorHub } from './components/LiveMirrorHub';
 import { DualShieldLab } from './components/DualShieldLab';
 import { HardwareBento } from './components/HardwareBento';
-import { NetworkAnalyticsHub } from './components/NetworkAnalyticsHub';
 import { Pricing } from './components/Pricing';
 import { AconcaguaCoverage } from './components/AconcaguaCoverage';
 import { Footer } from './components/Footer';
@@ -196,8 +195,7 @@ export default function App() {
         {/* 5. Tactical Hardware Bento Box (14x10 cm Standard Acrylic Stand) */}
         <HardwareBento />
 
-        {/* 6. Centralized Monitoring & Real-time Network Analytics */}
-        <NetworkAnalyticsHub />
+
 
         {/* 7. Transparent Pricing in CLP (Packs & Monthly Service) */}
         <Pricing

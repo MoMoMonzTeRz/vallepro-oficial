@@ -9,23 +9,19 @@ import {
   MessageCircle,
   Check,
   TrendingUp,
-  Activity,
   Zap,
   Calculator,
+  Smartphone,
 } from 'lucide-react';
 import { ValleProLogo } from './ValleProLogo';
 import {
-  obtenerMetricasAcumuladas,
-  subscribeToMetrics,
   registrarToqueNFC,
-  MetricasCentrales,
 } from '../services/telemetry';
 
 interface FloatingSatellite {
   id: string;
   label: string;
   sublabel: string;
-  icon: string;
   glow: string;
   x: number;
   y: number;
@@ -42,31 +38,6 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador }) => {
   const [isNfcActive, setIsNfcActive] = useState(false);
-  const [metrics, setMetrics] = useState<MetricasCentrales>({
-    toquesTotales: 142854,
-    quejasEvitadas: 524,
-    isLive: false,
-  });
-
-  useEffect(() => {
-    // 3. Petición GET a la API central de Google Apps Script
-    obtenerMetricasAcumuladas().then((data) => {
-      setMetrics(data);
-    });
-
-    const unsubscribe = subscribeToMetrics((updated) => {
-      setMetrics(updated);
-    });
-
-    const interval = setInterval(() => {
-      obtenerMetricasAcumuladas(true);
-    }, 25000);
-
-    return () => {
-      unsubscribe();
-      clearInterval(interval);
-    };
-  }, []);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mousePosRef = useRef<{ x: number; y: number; isInside: boolean }>({
@@ -81,7 +52,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
       id: 'google',
       label: 'Google 5★',
       sublabel: 'Acelerador de Reseñas',
-      icon: '⭐',
       glow: 'rgba(245, 158, 11, 0.28)',
       x: 28,
       y: 16,
@@ -94,7 +64,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
       id: 'nfc',
       label: 'NFC Pulse',
       sublabel: 'Lectura en 0.2 seg',
-      icon: '📶',
       glow: 'rgba(6, 182, 212, 0.28)',
       x: 80,
       y: 24,
@@ -107,7 +76,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
       id: 'shield',
       label: 'WhatsApp Shield',
       sublabel: 'Filtro Anti-Reclamos',
-      icon: '🛡️',
       glow: 'rgba(16, 185, 129, 0.28)',
       x: 22,
       y: 80,
@@ -120,7 +88,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
       id: 'native',
       label: '100% Sin Apps',
       sublabel: 'iOS & Android Nativo',
-      icon: '📱',
       glow: 'rgba(255, 255, 255, 0.22)',
       x: 78,
       y: 84,
@@ -254,7 +221,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
-              <span>VALLE PRO • HARDWARE & SPATIAL TECH</span>
+              <span>VALLE PRO • TECNOLOGÍA NFC Y WEB · VALLE DEL ACONCAGUA</span>
             </div>
 
             {/* Main Headline */}
@@ -285,7 +252,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 className="flex items-center justify-center gap-2 px-7 py-4.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 via-emerald-400 to-amber-400 hover:from-emerald-400 hover:to-amber-300 text-slate-950 shadow-xl shadow-emerald-500/30 active:scale-95 transition-all group"
               >
                 <Zap className="w-4 h-4 fill-slate-950 group-hover:rotate-12 transition-transform" />
-                <span>Activar mi Local ⚡</span>
+                <span>Activar mi Local</span>
               </button>
 
               {/* 2. Ver Demo en Vivo */}
@@ -298,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 <ArrowRight className="w-4 h-4 text-slate-950" />
               </a>
 
-              {/* 3. Cotizar en Línea ⚡ */}
+              {/* 3. Cotizar en Línea */}
               <button
                 type="button"
                 onClick={() => {
@@ -312,46 +279,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 title="Calcular cotización interactiva en CLP"
               >
                 <Calculator className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span>Cotizar en Línea ⚡</span>
+                <span>Cotizar en Línea</span>
               </button>
-            </div>
-
-            {/* Live Metrics Counter from Central Google Apps Script API */}
-            <div className="p-4 rounded-2xl bg-[#0d0e14]/90 border border-amber-500/25 shadow-xl flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-6">
-                <div>
-                  <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span>Toques Totales (API)</span>
-                  </div>
-                  <div className="text-2xl font-extrabold text-white font-display mt-0.5">
-                    {metrics.toquesTotales.toLocaleString('es-CL')}
-                  </div>
-                </div>
-
-                <div className="h-8 w-px bg-slate-800" />
-
-                <div>
-                  <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span>Quejas Evitadas (API)</span>
-                  </div>
-                  <div className="text-2xl font-extrabold text-emerald-400 font-display mt-0.5">
-                    {metrics.quejasEvitadas.toLocaleString('es-CL')}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Activity className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span>Google Apps Script Live Sync</span>
-              </div>
             </div>
 
             {/* Micro-Specs Line */}
             <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-slate-400 font-mono pt-4 border-t border-slate-800/80">
               <span className="flex items-center gap-2 text-slate-300">
-                <Check className="w-3.5 h-3.5 text-emerald-400" /> Acrílico Estándar 14x10 cm
+                <Check className="w-3.5 h-3.5 text-emerald-400" /> Acrílico T Invertida 14x10 cm
               </span>
               <span className="flex items-center gap-2 text-slate-300">
                 <Check className="w-3.5 h-3.5 text-emerald-400" /> Papel Fotográfico HD
@@ -469,7 +404,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                     />
 
                     <div className="relative z-10 flex items-center gap-2.5 whitespace-nowrap">
-                      <span className="text-base select-none">{sat.icon}</span>
+                      <div className="w-6 h-6 rounded-lg bg-slate-900/80 border border-slate-700 flex items-center justify-center">
+                        {sat.id === 'google' && <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400/30" />}
+                        {sat.id === 'nfc' && <Radio className="w-3.5 h-3.5 text-cyan-400" />}
+                        {sat.id === 'shield' && <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />}
+                        {sat.id === 'native' && <Smartphone className="w-3.5 h-3.5 text-white" />}
+                      </div>
                       <div>
                         <p className="font-bold text-[11px] text-white leading-tight">
                           {sat.label}
@@ -487,29 +427,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
 
           </div>
 
-        </div>
-
-        {/* Live Metrics Ticker Bar */}
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          <div className="glass-card p-5 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-extrabold text-amber-400 font-display tracking-tight">+140.000</div>
-            <div className="text-[11px] font-mono text-slate-400 mt-1 uppercase">Toques NFC Registrados</div>
-          </div>
-
-          <div className="glass-card p-5 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-display tracking-tight">4.92 ★</div>
-            <div className="text-[11px] font-mono text-slate-400 mt-1 uppercase">Promedio Google Maps</div>
-          </div>
-
-          <div className="glass-card p-5 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-display tracking-tight">94%</div>
-            <div className="text-[11px] font-mono text-slate-400 mt-1 uppercase">Reclamos Públicos Evitados</div>
-          </div>
-
-          <div className="glass-card p-5 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-extrabold text-white font-display tracking-tight">0.2 Seg</div>
-            <div className="text-[11px] font-mono text-slate-400 mt-1 uppercase">Sin Descargar Aplicaciones</div>
-          </div>
         </div>
 
       </div>

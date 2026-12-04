@@ -156,12 +156,12 @@ export const AconcaguaCoverage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-xs font-mono uppercase text-white font-bold tracking-wider">
-                  VISOR TELEMETRÍA EN TIEMPO REAL
+                  COBERTURA PRESENCIAL · VALLE DEL ACONCAGUA
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/30">
-                  Ruta 60 CH Conectada
+                  Atención en Terreno
                 </span>
               </div>
             </div>
