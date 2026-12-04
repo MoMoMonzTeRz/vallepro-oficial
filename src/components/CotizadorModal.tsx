@@ -137,7 +137,7 @@ export const CotizadorModal: React.FC<CotizadorModalProps> = ({
       `👤 *Contacto:* ${nombreContacto || 'Titular'} - ${telefono}`,
       `🗺️ *Comuna:* ${comuna}, Valle del Aconcagua`,
       ``,
-      `📦 *HARDWARE & STANDS NFC (14x10 cm):*`,
+      `📦 *HARDWARE & STANDS NFC (15x10 cm):*`,
       `• ${pricing.standsCount} Soportes Acrílicos con Chip NTAG213 y QR HD: ${formatCLP(pricing.hardwarePrice)} CLP`,
       pricing.hardwareDiscount > 0 ? `  (Ahorro aplicado: ${formatCLP(pricing.hardwareDiscount)} CLP)` : '',
       ``,
@@ -289,7 +289,7 @@ export const CotizadorModal: React.FC<CotizadorModalProps> = ({
                   <span className="text-white font-bold">{nombreLocal} ({comuna})</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
-                  <span>Hardware ({pricing.standsCount} Stands NFC 14x10):</span>
+                  <span>Hardware ({pricing.standsCount} Stands NFC 15x10):</span>
                   <span className="font-mono">{formatCLP(pricing.hardwarePrice)} CLP</span>
                 </div>
                 {includeLanding && (
@@ -365,7 +365,7 @@ export const CotizadorModal: React.FC<CotizadorModalProps> = ({
                       1
                     </span>
                     <h3 className="text-sm font-bold text-white font-display">
-                      Selecciona tus Soportes de Mesa (Hardware NFC Estándar 14x10 cm)
+                      Selecciona tus Soportes de Mesa (Hardware NFC Estándar 15x10 cm)
                     </h3>
                   </div>
                   <span className="text-[11px] font-mono text-slate-400">
@@ -635,7 +635,7 @@ export const CotizadorModal: React.FC<CotizadorModalProps> = ({
                       {formatCLP(pricing.hardwarePrice)} CLP
                     </div>
                     <span className="text-[10px] text-slate-500 font-mono block mt-1">
-                      14x10 cm • NTAG213 + QR
+                      15x10 cm • NTAG213 + QR
                     </span>
                   </div>
 

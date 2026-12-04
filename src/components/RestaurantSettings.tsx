@@ -406,7 +406,7 @@ export const RestaurantSettings: React.FC<RestaurantSettingsProps> = ({
                 <div className="text-2xl font-bold font-mono text-cyan-400">
                   {metrics.standsActivos || 29}
                 </div>
-                <div className="text-[9px] text-slate-500 mt-1">Acrílicos 14x10 cm calibrados</div>
+                <div className="text-[9px] text-slate-500 mt-1">Acrílicos 15x10 cm calibrados</div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#12141e] border border-slate-800">
@@ -451,7 +451,7 @@ export const RestaurantSettings: React.FC<RestaurantSettingsProps> = ({
                 Módulos Activos en Mesa (Landing Cliente)
               </h3>
               <p className="text-slate-400 text-[11px]">
-                Activa o desactiva módulos de interacción táctil para los soportes físicos de 14x10 cm.
+                Activa o desactiva módulos de interacción táctil para los soportes físicos de 15x10 cm.
               </p>
             </div>
 

@@ -15,7 +15,7 @@ export const HardwareSpecs: React.FC = () => {
             Soportes Acrílicos con Chip <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">NTAG213</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
-            Formato estándar de 14x10 cm fabricado para resistir el uso rudo gastronómico en el Valle del Aconcagua: sin baterías, inmune a derrames y con papel fotográfico de alta resolución protegido.
+            Formato estándar de 15x10 cm fabricado para resistir el uso rudo gastronómico en el Valle del Aconcagua: sin baterías, inmune a derrames y con papel fotográfico de alta resolución protegido.
           </p>
         </div>
 

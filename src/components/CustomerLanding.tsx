@@ -135,7 +135,7 @@ export const CustomerLanding: React.FC<CustomerLandingProps> = ({
           </div>
 
           <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            Valle Pro • Soporte Físico 14x10 cm
+            Valle Pro • Soporte Físico 15x10 cm
           </span>
 
           <h2 className="text-2xl sm:text-3xl font-bold font-display text-white mb-3">
@@ -143,7 +143,7 @@ export const CustomerLanding: React.FC<CustomerLandingProps> = ({
           </h2>
 
           <p className="text-sm text-slate-400 leading-relaxed mb-6">
-            El soporte acrílico inteligente NFC de 14x10 cm para{' '}
+            El soporte acrílico inteligente NFC de 15x10 cm para{' '}
             <strong className="text-white">"{slug}"</strong> en{' '}
             <strong className="text-amber-400">{table}</strong> se encuentra actualmente en etapa de
             calibración de chip NTAG213 y asignación de cartas interactivas por el equipo de Valle Pro.
@@ -416,7 +416,7 @@ export const CustomerLanding: React.FC<CustomerLandingProps> = ({
 
       {/* Powered by Valle Pro footer */}
       <footer className="max-w-2xl mx-auto w-full px-4 pt-8 text-center text-[11px] font-mono text-slate-500 space-y-1">
-        <p>Soporte NFC Inteligente Valle Pro 14x10 cm • Calibración Aconcagua</p>
+        <p>Soporte NFC Inteligente Valle Pro 15x10 cm • Calibración Aconcagua</p>
         <p>vallepro.cl • Tecnología Física-Digital</p>
       </footer>
     </div>

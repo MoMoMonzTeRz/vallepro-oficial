@@ -192,7 +192,7 @@ export default function App() {
         {/* 4. Closed-Circuit Dual-Shield Reputation Lab */}
         <DualShieldLab />
 
-        {/* 5. Tactical Hardware Bento Box (14x10 cm Standard Acrylic Stand) */}
+        {/* 5. Tactical Hardware Bento Box (15x10 cm Standard Acrylic Stand) */}
         <HardwareBento />
 
 

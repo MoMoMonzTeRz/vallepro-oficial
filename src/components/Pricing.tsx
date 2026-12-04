@@ -275,7 +275,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
               Stands Acrílicos T Invertida (NFC + QR)
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              14x10 cm, papel fotográfico glossy, sin mensualidad:
+              15x10 cm, papel fotográfico glossy, sin mensualidad:
             </p>
           </div>
 
@@ -322,7 +322,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenOnboarding, onOpenCotiza
 
                     <div className="space-y-2 mb-6">
                       {[
-                        'Soporte acrílico T Invertida (14x10 cm)',
+                        'Soporte acrílico T Invertida (15x10 cm)',
                         'Papel fotográfico glossy de alta definición',
                         'Chip NFC NXP NTAG213 pasivo integrado',
                         'Código QR de respaldo incluido',

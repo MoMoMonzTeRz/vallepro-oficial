@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCotizador }) => {
               <li><a href="#hero" className="hover:text-amber-400 transition">Inicio</a></li>
               <li><a href="#live-mirror" className="hover:text-amber-400 transition">Demos en Vivo</a></li>
               <li><a href="#filtro-resenas" className="hover:text-amber-400 transition">Sistema de Blindaje de Reseñas</a></li>
-              <li><a href="#hardware" className="hover:text-amber-400 transition">Stands Acrílicos T Invertida 14x10 cm</a></li>
+              <li><a href="#hardware" className="hover:text-amber-400 transition">Stands Acrílicos T Invertida 15x10 cm</a></li>
               <li><a href="#planes" className="hover:text-amber-400 transition">Planes e Inversión CLP</a></li>
               <li>
                 <button

@@ -810,7 +810,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onClos
                       <span>¿Cómo funciona el Wi-Fi en 1 toque?</span>
                     </div>
                     <p className="leading-relaxed">
-                      El cliente toca el soporte acrílico de 14x10 cm. Su teléfono abre la landing y le ofrece el botón instantáneo <strong>"Conectar al Wi-Fi"</strong> con la clave ya pre-copiada al portapapeles o auto-enlazada por protocolo WPA. Cero preguntas a los garzones sobre la clave.
+                      El cliente toca el soporte acrílico de 15x10 cm. Su teléfono abre la landing y le ofrece el botón instantáneo <strong>"Conectar al Wi-Fi"</strong> con la clave ya pre-copiada al portapapeles o auto-enlazada por protocolo WPA. Cero preguntas a los garzones sobre la clave.
                     </p>
                   </div>
                 </div>

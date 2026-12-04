@@ -244,7 +244,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 </span>
               </h1>
               <p className="mt-6 text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl font-normal">
-                Soportes acrílicos de mesa estándar de <strong className="text-white">14 cm x 10 cm</strong> con gráfica fotográfica HD protegida y microchip NFC pasivo para gastronomía, cafeterías y salones de <strong className="text-white font-semibold">Los Andes y San Felipe</strong>. Sin cables ni baterías, y con blindaje de reseñas 5★ para Google Maps.
+                Soportes acrílicos de mesa estándar de <strong className="text-white">15 cm x 10 cm </strong> con gráfica fotográfica HD protegida y microchip NFC pasivo para gastronomía, cafeterías y salones de <strong className="text-white font-semibold">Los Andes y San Felipe</strong>. Sin cables ni baterías, y con blindaje de reseñas 5★ para Google Maps.
               </p>
             </div>
 
@@ -297,7 +297,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
             {/* Micro-Specs Line */}
             <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-slate-400 font-mono pt-4 border-t border-slate-800/80">
               <span className="flex items-center gap-2 text-slate-300">
-                <Check className="w-3.5 h-3.5 text-emerald-400" /> Acrílico T Invertida 14x10 cm
+                <Check className="w-3.5 h-3.5 text-emerald-400" /> Acrílico T Invertida 15x10 cm
               </span>
               <span className="flex items-center gap-2 text-slate-300">
                 <Check className="w-3.5 h-3.5 text-emerald-400" /> Papel Fotográfico HD
@@ -325,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
               {/* Stand Floor Cast Shadow */}
               <div className="absolute bottom-10 w-72 h-10 bg-black/70 rounded-full blur-2xl pointer-events-none" />
 
-              {/* 3D Realistic Acrylic Stand (14 cm x 10 cm Standard Format) */}
+              {/* 3D Realistic Acrylic Stand (15 cm x 10 cm  Standard Format) */}
               <div
                 onClick={triggerNFCTap}
                 className="relative z-20 cursor-pointer w-64 sm:w-72 h-84 sm:h-96 rounded-3xl transition-transform duration-500 hover:scale-[1.02] flex flex-col justify-between p-7 group shadow-[0_30px_80px_rgba(0,0,0,0.85)] overflow-hidden"
@@ -349,7 +349,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <ValleProLogo size="sm" showSubtext={true} />
                   <span className="text-[9px] text-amber-400/90 uppercase tracking-widest font-mono bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                    14x10 CM
+                    15x10 CM
                   </span>
                 </div>
 
@@ -360,7 +360,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
                     <div className="relative w-full h-48 sm:h-56 mb-4">
                       <img
                         src="/images/stand-t-invertida-hero.webp"
-                        alt="Soporte acrílico T Invertida Valle Pro 14x10 cm"
+                        alt="Soporte acrílico T Invertida Valle Pro 15x10 cm"
                         className="w-full h-full object-cover rounded-xl border border-white/10 shadow-inner"
                       />
                       {/* NFC pulse overlay on image */}

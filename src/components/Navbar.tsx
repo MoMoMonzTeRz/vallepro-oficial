@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Soluciones', href: '#soluciones' },
     { label: 'Live Mirror Hub', href: '#live-mirror' },
     { label: 'Laboratorio Blindaje', href: '#filtro-resenas' },
-    { label: 'Hardware 14x10', href: '#hardware' },
+    { label: 'Hardware 15x10', href: '#hardware' },
     { label: 'Planes', href: '#planes' },
     { label: 'Contacto', href: '#contacto' },
   ];

@@ -36,7 +36,7 @@ Tu misión es responder dudas de clientes potenciales (dueños y administradores
 
 SERVICIOS DE VALLE PRO:
 1. Soportes NFC Inteligentes:
-   - Soporte Acrílico de Mesa Estándar (14 cm x 10 cm).
+   - Soporte Acrílico de Mesa Estándar (15 cm x 10 cm ).
    - Impreso en papel fotográfico de alta resolución a todo color, resguardado y protegido dentro del bloque acrílico transparente.
    - Chip NFC NXP NTAG213 (13.56 MHz pasivo) integrado + código QR de respaldo.
    - Resistente a derrames, líquidos y uso continuo en salones y mesas.
@@ -57,7 +57,7 @@ PLANES Y PRECIOS EN PESOS CHILENOS (CLP):
 2. PLAN OPTIMIZACIÓN DE FICHA GOOGLE MAPS:
    - Valor del servicio: $40.000 CLP (pago único).
    - Incluye: Auditoría y optimización del perfil de negocio en Google (Google Business Profile), configuración de palabras clave locales (SEO local para Los Andes y San Felipe), carga de fotos profesionales en alta definición, geolocalización de coordenadas exactas, actualización de horarios comerciales, categorías estratégicas y activación de enlace directo para reseñas 5 estrellas.
-3. STANDS NFC DE MESA (14x10 cm estándar en acrílico cristal con papel fotográfico HD y chip NXP NTAG213 + QR):
+3. STANDS NFC DE MESA (15x10 cm estándar en acrílico cristal con papel fotográfico HD y chip NXP NTAG213 + QR):
    - Stand NFC Individual: $15.000 CLP c/u (configurado a elección: Menú Digital externo, Google Reviews o Red Social/Instagram).
    - Pack 5 Stands: $65.000 CLP (Ahorro de $10.000).
    - Pack 10 Stands: $120.000 CLP (Ahorro de $30.000).
@@ -111,9 +111,9 @@ app.post('/api/chat', async (req, res) => {
       } else if (lower.includes('google') || lower.includes('maps') || lower.includes('ficha') || lower.includes('seo')) {
         fallbackText = `El servicio de **Optimización de Ficha Google Maps ($40.000 CLP pago único)** incluye:\n\n• Auditoría completa de tu Google Business Profile.\n• SEO local con palabras clave para Los Andes y San Felipe.\n• Carga de fotos HD profesionales del local y platos.\n• Coordenadas GPS exactas y horarios comerciales verificados.\n• Activación de enlace directo para reseñas 5 estrellas.\n\n¿Deseas optimizar la ficha de tu negocio hoy?`;
       } else if (lower.includes('precio') || lower.includes('costo') || lower.includes('cuanto') || lower.includes('plan') || lower.includes('pack') || lower.includes('stand')) {
-        fallbackText = `En **Valle Pro** contamos con servicios transparentes en pesos chilenos:\n\n1. **Landing Page + Menú Dinámico**: $129.000 CLP inicial + $40.000/mes (incluye hasta 5 cambios mensuales).\n2. **Optimización Ficha Google Maps**: $40.000 CLP (pago único).\n3. **Soportes NFC de Mesa (14x10 cm)**:\n   • Individual: $15.000 CLP c/u\n   • Pack 5 Stands: $65.000 CLP (Ahorro $10.000)\n   • Pack 10 Stands: $120.000 CLP (Ahorro $30.000)\n   • Pack 15 Stands: $165.000 CLP (Ahorro $60.000)\n\n¿Quieres agendar una muestra presencial en tu local?`;
+        fallbackText = `En **Valle Pro** contamos con servicios transparentes en pesos chilenos:\n\n1. **Landing Page + Menú Dinámico**: $129.000 CLP inicial + $40.000/mes (incluye hasta 5 cambios mensuales).\n2. **Optimización Ficha Google Maps**: $40.000 CLP (pago único).\n3. **Soportes NFC de Mesa (15x10 cm)**:\n   • Individual: $15.000 CLP c/u\n   • Pack 5 Stands: $65.000 CLP (Ahorro $10.000)\n   • Pack 10 Stands: $120.000 CLP (Ahorro $30.000)\n   • Pack 15 Stands: $165.000 CLP (Ahorro $60.000)\n\n¿Quieres agendar una muestra presencial en tu local?`;
       } else if (lower.includes('reseña') || lower.includes('blindaje') || lower.includes('estrella') || lower.includes('filtro')) {
-        fallbackText = `Nuestro **Laboratorio de Blindaje de Reseñas** opera en dos vías:\n\n1. El cliente apoya su teléfono en el soporte de mesa (14x10 cm).\n2. Si califica con **4 o 5 estrellas**, viaja directo a Google Maps para impulsar tu calificación pública a +4.8★.\n3. Si califica con **1, 2 o 3 estrellas**, se bloquea Google Maps y se desvía en privado al WhatsApp del dueño para resolver el percance en la mesa antes de que se retire del local.`;
+        fallbackText = `Nuestro **Laboratorio de Blindaje de Reseñas** opera en dos vías:\n\n1. El cliente apoya su teléfono en el soporte de mesa (15x10 cm).\n2. Si califica con **4 o 5 estrellas**, viaja directo a Google Maps para impulsar tu calificación pública a +4.8★.\n3. Si califica con **1, 2 o 3 estrellas**, se bloquea Google Maps y se desvía en privado al WhatsApp del dueño para resolver el percance en la mesa antes de que se retire del local.`;
       } else if (lower.includes('compatib') || lower.includes('celular') || lower.includes('iphone') || lower.includes('android')) {
         fallbackText = `¡Es 100% compatible! Funciona de manera nativa sin apps en iPhone (XR en adelante) y teléfonos Android con NFC. Además, cada soporte incluye un código QR dinámico de alta resolución como respaldo para cualquier smartphone.`;
       } else if (lower.includes('donde') || lower.includes('san felipe') || lower.includes('los andes') || lower.includes('instalac') || lower.includes('visita')) {
@@ -121,7 +121,7 @@ app.post('/api/chat', async (req, res) => {
       } else if (lower.includes('contrat') || lower.includes('cotiz') || lower.includes('compr') || lower.includes('contacto') || lower.includes('whatsapp')) {
         fallbackText = `¡Perfecto! Puedes coordinar una visita técnica y cotización inmediata directamente a nuestro WhatsApp oficial: [+56 9 9182 5700](https://wa.me/56991825700?text=Hola%20Valle%20Pro,%20quiero%20cotizar%20servicios%20para%20mi%20local). ¡Te responderemos en minutos!`;
       } else {
-        fallbackText = `¡Hola! Soy **Valle AI**, asesor de **Valle Pro** en Los Andes y San Felipe. Te puedo orientar sobre nuestra **Landing Page + Menú ($129.000 + $40.000/mes)**, la **Optimización de Google Maps ($40.000)** o nuestros **Soportes NFC de 14x10 cm**. ¿Qué tipo de negocio tienes en el valle?`;
+        fallbackText = `¡Hola! Soy **Valle AI**, asesor de **Valle Pro** en Los Andes y San Felipe. Te puedo orientar sobre nuestra **Landing Page + Menú ($129.000 + $40.000/mes)**, la **Optimización de Google Maps ($40.000)** o nuestros **Soportes NFC de 15x10 cm**. ¿Qué tipo de negocio tienes en el valle?`;
       }
 
       return res.json({ text: fallbackText });
@@ -162,11 +162,11 @@ app.post('/api/chat', async (req, res) => {
       } else if (lower.includes('google') || lower.includes('maps') || lower.includes('ficha') || lower.includes('seo')) {
         reply = `El servicio de **Optimización de Ficha Google Maps** tiene un valor de **$40.000 CLP** (pago único). Incluye auditoría, posicionamiento SEO local para Los Andes/San Felipe, fotos HD, horarios y enlace directo para reseñas 5★.`;
       } else if (lower.includes('precio') || lower.includes('costo') || lower.includes('cuanto') || lower.includes('plan') || lower.includes('pack')) {
-        reply = `En **Valle Pro** contamos con:\n\n• **Landing Page + Menú Dinámico**: $129.000 CLP inicial + $40.000/mes.\n• **Optimización Google Maps**: $40.000 CLP único.\n• **Stands NFC 14x10 cm**: Individual a $15.000 CLP c/u, Pack 5 en $65.000, Pack 10 en $120.000 y Pack 15 en $165.000.`;
+        reply = `En **Valle Pro** contamos con:\n\n• **Landing Page + Menú Dinámico**: $129.000 CLP inicial + $40.000/mes.\n• **Optimización Google Maps**: $40.000 CLP único.\n• **Stands NFC 15x10 cm**: Individual a $15.000 CLP c/u, Pack 5 en $65.000, Pack 10 en $120.000 y Pack 15 en $165.000.`;
       } else if (lower.includes('contrat') || lower.includes('cotiz') || lower.includes('compr') || lower.includes('contacto') || lower.includes('whatsapp')) {
         reply = `¡Excelente! Escríbenos directamente a nuestro WhatsApp oficial: [+56 9 9182 5700](https://wa.me/56991825700?text=Hola%20Valle%20Pro,%20quiero%20cotizar%20servicios%20para%20mi%20local). ¡Te responderemos de inmediato!`;
       } else {
-        reply = `¡Hola! Soy **Valle AI**, asesor de **Valle Pro** en Los Andes y San Felipe. Te puedo ayudar con el Plan Landing Page + Menú ($129.000), Optimización de Google Maps ($40.000) o Soportes NFC de 14x10 cm. ¿Qué consulta tienes?`;
+        reply = `¡Hola! Soy **Valle AI**, asesor de **Valle Pro** en Los Andes y San Felipe. Te puedo ayudar con el Plan Landing Page + Menú ($129.000), Optimización de Google Maps ($40.000) o Soportes NFC de 15x10 cm. ¿Qué consulta tienes?`;
       }
     }
 

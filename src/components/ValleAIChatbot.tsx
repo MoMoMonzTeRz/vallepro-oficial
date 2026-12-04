@@ -34,7 +34,7 @@ export const ValleAIChatbot: React.FC = () => {
     'Auditar mi Ficha de Google Maps',
     'Plan Landing + Menú ($129.000)',
     'Optimización Google Maps ($40.000)',
-    'Precios Packs Stands NFC (14x10)',
+    'Precios Packs Stands NFC (15x10)',
     'Quiero contratar para mi local',
   ];
 

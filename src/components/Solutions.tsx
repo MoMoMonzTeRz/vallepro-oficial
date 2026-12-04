@@ -19,7 +19,7 @@ export const Solutions: React.FC = () => {
       icon: Zap,
       title: 'Soportes NFC Inteligentes',
       description:
-        'Soportes acrílicos de mesa estándar de 14x10 cm con chip NTAG213 pasivo y QR. Con solo apoyar el celular se abre la carta al instante en 0.2 segundos, sin instalar aplicaciones.',
+        'Soportes acrílicos de mesa estándar de 15x10 cm con chip NTAG213 pasivo y QR. Con solo apoyar el celular se abre la carta al instante en 0.2 segundos, sin instalar aplicaciones.',
       badge: 'Hardware de Mesa',
       color: 'from-amber-500/20 border-amber-500/30 text-amber-400',
     },
@@ -54,7 +54,7 @@ export const Solutions: React.FC = () => {
       title: 'Cafeterías de Especialidad',
       subtitle: 'La Montaña Coffee Bar & Cafés Boutique',
       image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&auto=format&fit=crop&q=80',
-      description: 'Primer plano de barista preparando café de especialidad y mesa de madera con soporte acrílico de 14x10 cm para lectura táctil de la carta de orígenes, clave Wi-Fi en 1 toque y propina digital.',
+      description: 'Primer plano de barista preparando café de especialidad y mesa de madera con soporte acrílico de 15x10 cm para lectura táctil de la carta de orígenes, clave Wi-Fi en 1 toque y propina digital.',
       icon: Coffee,
       tag: 'Café & Brunch',
     },
@@ -167,7 +167,7 @@ export const Solutions: React.FC = () => {
               Imágenes de Salones & Mesas Conectadas
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              Soportes NFC de 14x10 cm integrados armónicamente en cafeterías de especialidad, restobares y barberías del valle:
+              Soportes NFC de 15x10 cm integrados armónicamente en cafeterías de especialidad, restobares y barberías del valle:
             </p>
           </div>
 
@@ -207,7 +207,7 @@ export const Solutions: React.FC = () => {
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                      <span>Soporte 14x10 cm</span>
+                      <span>Soporte 15x10 cm</span>
                       <span className="text-emerald-400 font-bold">✓ Activo en Terreno</span>
                     </div>
                   </div>

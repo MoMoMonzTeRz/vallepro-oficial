@@ -41,7 +41,7 @@ export const HardwareBento: React.FC = () => {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-12">
           
-          {/* Bento Item 1: Hardware Standard 14x10 cm Hero Card (Spans 2 columns on lg) */}
+          {/* Bento Item 1: Hardware Standard 15x10 cm Hero Card (Spans 2 columns on lg) */}
           <div
            
             className="lg:col-span-2 glass-obsidian rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-amber-500/30 relative overflow-hidden group shadow-2xl"
@@ -59,7 +59,7 @@ export const HardwareBento: React.FC = () => {
               </div>
 
               <h3 className="text-2xl font-bold text-white font-display mb-2">
-                Soporte Acrílico de Mesa (14 cm x 10 cm)
+                Soporte Acrílico de Mesa (15 cm x 10 cm )
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Diseñado ergonómicamente para visibilidad óptima sobre la mesa sin entorpecer los platos, copas o cubiertos. Fabricado en acrílico transparente de alta resistencia que resguarda la gráfica fotográfica contra el desgaste físico.
@@ -69,7 +69,7 @@ export const HardwareBento: React.FC = () => {
             <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-slate-800/80 font-mono text-xs">
               <div>
                 <span className="text-slate-500 text-[10px] block">ALTO X ANCHO</span>
-                <span className="text-white font-bold">14 cm x 10 cm</span>
+                <span className="text-white font-bold">15 cm x 10 cm </span>
               </div>
               <div>
                 <span className="text-slate-500 text-[10px] block">MATERIAL</span>
@@ -144,7 +144,7 @@ export const HardwareBento: React.FC = () => {
                 <div className="rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video relative border border-slate-700 shadow-2xl group">
                   <img
                     src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=900&auto=format&fit=crop&q=80"
-                    alt="Soporte Acrílico Transparente de Mesa 14x10 cm Valle Pro"
+                    alt="Soporte Acrílico Transparente de Mesa 15x10 cm Valle Pro"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
@@ -152,7 +152,7 @@ export const HardwareBento: React.FC = () => {
                       Fotografía Referencial de Soporte en Mesa
                     </span>
                     <p className="text-xs text-slate-200">
-                      Soporte acrílico transparente de 14x10 cm instalado sobre mesa de restaurante con gráfica fotográfica de alta resolución y código QR nítido.
+                      Soporte acrílico transparente de 15x10 cm instalado sobre mesa de restaurante con gráfica fotográfica de alta resolución y código QR nítido.
                     </p>
                   </div>
                 </div>
