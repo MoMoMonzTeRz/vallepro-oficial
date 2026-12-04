@@ -24,7 +24,7 @@ export const DemosShowcase: React.FC<DemosShowcaseProps> = () => {
   const demos = [
     {
       id: 'la-montana',
-      realUrl: 'https://valle-pro-test.vercel.app/?rest=la-montana-coffeebar&table=mesa-1',
+      realUrl: 'https://menu.vallepro.cl/?rest=la-montana-coffeebar&table=mesa-1',
       title: 'La Montaña Coffee Bar',
       category: 'Restobar / Cafetería',
       location: 'Esmeralda 537, Los Andes',
@@ -38,7 +38,7 @@ export const DemosShowcase: React.FC<DemosShowcaseProps> = () => {
     },
     {
       id: 'barberia',
-      realUrl: 'https://valle-pro-test.vercel.app/?rest=barberia-aconcagua&table=estacion-matias',
+      realUrl: 'https://menu.vallepro.cl/?rest=barberia-aconcagua&table=estacion-matias',
       title: 'Barbería Aconcagua',
       category: 'Barbería & Grooming',
       location: 'Prat 412, San Felipe Centro',
@@ -52,7 +52,7 @@ export const DemosShowcase: React.FC<DemosShowcaseProps> = () => {
     },
     {
       id: 'lukoton',
-      realUrl: 'https://valle-pro-test.vercel.app/?rest=lukoton-los-andes&table=mesa-1',
+      realUrl: 'https://menu.vallepro.cl/?rest=lukoton-los-andes&table=mesa-1',
       title: 'Lukotón Los Andes',
       category: 'Comida Rápida / Bajón',
       location: 'Calle Esmeralda 842, Los Andes',

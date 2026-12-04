@@ -12,6 +12,7 @@ import {
   Zap,
   Calculator,
   Smartphone,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { ValleProLogo } from './ValleProLogo';
 import {
@@ -38,6 +39,8 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador }) => {
   const [isNfcActive, setIsNfcActive] = useState(false);
+  const [standImageLoaded, setStandImageLoaded] = useState(false);
+  const [standImageError, setStandImageError] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mousePosRef = useRef<{ x: number; y: number; isInside: boolean }>({
@@ -45,6 +48,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
     y: -9999,
     isInside: false,
   });
+
+  // Check if stand image exists on mount
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setStandImageLoaded(true);
+    img.onerror = () => setStandImageError(true);
+    img.src = '/images/stand-t-invertida-hero.webp';
+  }, []);
 
   // Exactly 4 Clean Translucent Glass Satellites (Google 5★, NFC Pulse, WhatsApp Shield, Cero Apps)
   const [satellites, setSatellites] = useState<FloatingSatellite[]>([
@@ -344,36 +355,55 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOnboarding, onOpenCotizador })
 
                 {/* Central Core: High-Res Photographic Graphic + NTAG213 */}
                 <div className="my-auto flex flex-col items-center justify-center relative">
-                  
-                  {/* Subtle Expanding RF Waves on Tap */}
-                  <div
-                    className={`absolute w-36 h-36 rounded-full border border-amber-500/30 transition-all duration-1000 pointer-events-none ${
-                      isNfcActive ? 'scale-150 opacity-0 border-emerald-400' : 'animate-ping'
-                    }`}
-                  />
-                  <div className="absolute w-24 h-24 rounded-full border border-cyan-500/20 pointer-events-none" />
+                  {standImageLoaded && !standImageError ? (
+                    // Show actual stand photo when available
+                    <div className="relative w-full h-48 sm:h-56 mb-4">
+                      <img
+                        src="/images/stand-t-invertida-hero.webp"
+                        alt="Soporte acrílico T Invertida Valle Pro 14x10 cm"
+                        className="w-full h-full object-cover rounded-xl border border-white/10 shadow-inner"
+                      />
+                      {/* NFC pulse overlay on image */}
+                      <div
+                        className={`absolute inset-0 rounded-xl border-2 border-amber-500/30 pointer-events-none ${
+                          isNfcActive ? 'animate-ping opacity-0 scale-150 border-emerald-400' : 'opacity-60'
+                        }`}
+                      />
+                    </div>
+                  ) : (
+                    // Fallback: Current procedural design
+                    <>
+                      {/* Subtle Expanding RF Waves on Tap */}
+                      <div
+                        className={`absolute w-36 h-36 rounded-full border border-amber-500/30 transition-all duration-1000 pointer-events-none ${
+                          isNfcActive ? 'scale-150 opacity-0 border-emerald-400' : 'animate-ping'
+                        }`}
+                      />
+                      <div className="absolute w-24 h-24 rounded-full border border-cyan-500/20 pointer-events-none" />
 
-                  {/* Micro-antenna coil graphic under acrylic */}
-                  <div className="w-20 h-20 rounded-full border border-amber-500/40 bg-gradient-to-tr from-black/80 to-slate-900/80 flex flex-col items-center justify-center shadow-inner relative group-hover:border-amber-400 transition-colors">
-                    <Radio className={`w-8 h-8 ${isNfcActive ? 'text-emerald-400' : 'text-amber-400'} transition-colors`} />
-                    <span className="text-[9px] font-mono text-amber-300 font-bold mt-0.5">NTAG213</span>
+                      {/* Micro-antenna coil graphic under acrylic */}
+                      <div className="w-20 h-20 rounded-full border border-amber-500/40 bg-gradient-to-tr from-black/80 to-slate-900/80 flex flex-col items-center justify-center shadow-inner relative group-hover:border-amber-400 transition-colors">
+                        <Radio className={`w-8 h-8 ${isNfcActive ? 'text-emerald-400' : 'text-amber-400'} transition-colors`} />
+                        <span className="text-[9px] font-mono text-amber-300 font-bold mt-0.5">NTAG213</span>
+                      </div>
+
+                      <p className="font-mono text-[11px] text-slate-300 mt-4 text-center font-medium">
+                        {isNfcActive ? (
+                          <span className="text-emerald-400 font-bold animate-pulse">
+                            ✓ NFC Detectado (0.18s)
+                          </span>
+                        ) : (
+                          'Acerca tu teléfono aquí'
+                        )}
+                      </p>
+                    </>
+                  )}
+
+                  {/* Stand Footer Engraving */}
+                  <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                    <span>13.56 MHz PASIVO</span>
+                    <span className="text-amber-400/90 font-semibold">+ QR DINÁMICO</span>
                   </div>
-
-                  <p className="font-mono text-[11px] text-slate-300 mt-4 text-center font-medium">
-                    {isNfcActive ? (
-                      <span className="text-emerald-400 font-bold animate-pulse">
-                        ✓ NFC Detectado (0.18s)
-                      </span>
-                    ) : (
-                      'Acerca tu teléfono aquí'
-                    )}
-                  </p>
-                </div>
-
-                {/* Stand Footer Engraving */}
-                <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[10px] font-mono text-slate-400">
-                  <span>13.56 MHz PASIVO</span>
-                  <span className="text-amber-400/90 font-semibold">+ QR DINÁMICO</span>
                 </div>
               </div>
 
